@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="002" author="wallet-dev">
+        <insert tableName="wallets">
+            <column name="id" value="550e8400-e29b-41d4-a716-446655440000"/>
+            <column name="balance" valueNumeric="1000.00"/>
+            <column name="version" valueNumeric="0"/>
+        </insert>
+        <insert tableName="wallets">
+            <column name="id" value="550e8400-e29b-41d4-a716-446655440001"/>
+            <column name="balance" valueNumeric="5000.00"/>
+            <column name="version" valueNumeric="0"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="wallets">
+                <where>id IN ('550e8400-e29b-41d4-a716-446655440000','550e8400-e29b-41d4-a716-446655440001')</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
