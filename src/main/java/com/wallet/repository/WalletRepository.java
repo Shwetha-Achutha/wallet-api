@@ -12,11 +12,8 @@ import java.util.UUID;
 
 public interface WalletRepository extends JpaRepository<Wallet, UUID> {
 
-    /**
-     * Pessimistic write lock ensures only one transaction modifies
-     * a wallet row at a time — critical for 1000 RPS concurrency.
-     */
+    // Lock the wallet row so no other transaction can modify it at the same time
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("SELECT w FROM Wallet w WHERE w.id = :id")
-    Optional<Wallet> findByIdWithLock(@Param("id") UUID id);
+    @Query("SELECT w FROM Wallet w WHERE w.id = :walletId")
+    Optional<Wallet> findWalletByIdWithLock(@Param("walletId") UUID walletId);
 }
